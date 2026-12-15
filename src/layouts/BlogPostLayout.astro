@@ -189,7 +189,12 @@ function segmentInlineYouTubeEmbeds(html: string): ContentSegment[] {
       </div>
     ) : coverImage ? (
       <div class="blog-cover-image">
-        <img src={coverImage} alt={title} loading="eager" fetchpriority="high" />
+        <img
+          src={coverImage}
+          alt={sharingImage === coverImage && socialImageAlt ? socialImageAlt : title}
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
     ) : null}
 

@@ -127,6 +127,25 @@
     font-style: italic;
 }
 
+/* Numeric comparisons in Markdown tables with aligned columns. */
+.blog-post .prose > table:has(th[align]) {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(0.875rem, 4vw, 1.0625rem);
+    line-height: 1.35;
+}
+
+.blog-post .prose > table:has(th[align]) :is(th, td) {
+    padding-block: 0.6em;
+    border-bottom: 1px solid hsl(var(--border));
+}
+
+.blog-post .prose > table:has(th[align]) :is(th, td) + :is(th, td) {
+    padding-inline-start: 0.8em;
+}
+
 .prose ul,
 .prose ol {
     margin-bottom: 1.5rem;
